@@ -1,11 +1,5 @@
 {
-  "compilerOptions": {
-    "target": "es2022",
-    "module": "commonjs",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
-  },
+  "extends": "./packages/shared-config/tsconfig.base.json",
+  "compilerOptions": {},
   "exclude": ["node_modules", "dist"]
 }
