@@ -1,12 +1,52 @@
-import { User } from '@topnotch/shared-types';
-import { formatCurrency } from '@topnotch/shared-utils';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import { Logger } from 'nestjs-pino';
+import { GlobalExceptionFilter } from './common/filters/exception.filter';
+import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { ValidationPipe } from '@nestjs/common';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
 
-const dummyUser: User = {
-  id: '1',
-  email: 'admin@topnotch.com',
-  role: 'admin',
-};
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
-console.log(`[Backend] Bootstrap initiated...`);
-console.log(`[Backend] User role: ${dummyUser.role}`);
-console.log(`[Backend] System format check: ${formatCurrency(1250)}`);
+  const logger = app.get(Logger);
+  app.useLogger(logger);
+
+  const apiPrefix = process.env.API_PREFIX || 'api/v1';
+  app.setGlobalPrefix(apiPrefix);
+
+  app.use(helmet());
+  app.enableCors({
+    origin: true,
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    credentials: true,
+  });
+
+  app.useGlobalFilters(new GlobalExceptionFilter());
+  app.useGlobalInterceptors(new ResponseInterceptor());
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+
+  if (process.env.SWAGGER_ENABLED === 'true') {
+    const config = new DocumentBuilder()
+      .setTitle(process.env.APP_NAME || 'GameMarket API')
+      .setDescription('The GameMarket Marketplace Platform API Specs')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup(`${apiPrefix}/docs`, app, document);
+  }
+
+  const port = Number(process.env.PORT) || 3000;
+  await app.listen(port);
+  logger.log(`🚀 Application is running on: http://localhost:${port}/${apiPrefix}`);
+  if (process.env.SWAGGER_ENABLED === 'true') {
+    logger.log(`📖 API Documentation is available on: http://localhost:${port}/${apiPrefix}/docs`);
+  }
+}
+
+bootstrap().catch((err) => {
+  console.error('Fatal error during application startup:', err);
+  process.exit(1);
+});
