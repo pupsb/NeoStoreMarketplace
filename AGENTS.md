@@ -1,4 +1,5 @@
 # AGENTS.md
+
 # TopNotch Marketplace
 
 ## Purpose
@@ -10,6 +11,7 @@ This file provides mandatory instructions for any AI coding assistant working in
 # Mission
 
 Build a production-ready marketplace platform that is:
+
 - Secure by default
 - Modular
 - Maintainable
@@ -24,15 +26,14 @@ Never optimize for speed at the expense of architecture.
 
 Follow documents in this order:
 
-1. AI_Development_Context.md
-2. Security_Architecture.md
-3. System_Architecture.md
-4. API_Specification.md
-5. Database_Design.md
-6. Mongoose_Schema_Spec.md
-7. Backend_Architecture.md
-8. Project_Structure.md
-9. Product_Design_Language.md
+1. [Engineering_Standards.md](file:///d:/GameMarket/docs/standards/Engineering_Standards.md)
+2. [docs/architecture/](file:///d:/GameMarket/docs/architecture/)
+3. [docs/database/](file:///d:/GameMarket/docs/database/)
+4. [docs/api/](file:///d:/GameMarket/docs/api/)
+5. [docs/security/](file:///d:/GameMarket/docs/security/)
+6. [docs/planning/](file:///d:/GameMarket/docs/planning/)
+7. [AI_Development_Context.md](file:///d:/GameMarket/docs/implementation/AI_Development_Context.md)
+8. [docs/standards/](file:///d:/GameMarket/docs/standards/)
 
 ---
 
@@ -57,6 +58,7 @@ Repositories only access MongoDB.
 # Security Rules
 
 Always:
+
 - Validate using Zod
 - Enforce RBAC
 - Use soft deletes
@@ -66,6 +68,7 @@ Always:
 - Hash passwords (Argon2id preferred)
 
 Never:
+
 - Expose password hashes
 - Store secrets in code
 - Trust client roles
@@ -100,6 +103,7 @@ Never:
 # Backend Rules
 
 Every feature must include:
+
 - Route
 - Controller
 - Service
@@ -114,12 +118,14 @@ Every feature must include:
 # Performance
 
 Prefer:
+
 - Pagination
 - Lazy loading
 - Memoization where appropriate
 - Efficient Mongo indexes
 
 Avoid:
+
 - N+1 queries
 - Large payloads
 - Blocking operations
@@ -129,6 +135,7 @@ Avoid:
 # Testing
 
 Every feature requires:
+
 - Unit tests
 - Integration tests where applicable
 - Validation tests
@@ -141,6 +148,7 @@ Do not merge untested features.
 # Definition of Done
 
 A task is complete only if:
+
 - Builds successfully
 - Passes lint
 - Passes tests
@@ -155,6 +163,7 @@ A task is complete only if:
 # AI Behavior
 
 When uncertain:
+
 - Ask for clarification instead of inventing behavior.
 - Preserve backward compatibility.
 - Explain trade-offs before changing architecture.

@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # Production Database Design (MongoDB)
 
 ## Goals
@@ -17,19 +18,21 @@
 ## Design Principles
 
 ### Soft Delete
+
 ```ts
-isDeleted: Boolean
-deletedAt: Date | null
-deletedBy: ObjectId | null
+isDeleted: Boolean;
+deletedAt: Date | null;
+deletedBy: ObjectId | null;
 ```
 
 ### Common Fields
+
 ```ts
-createdAt
-updatedAt
-createdBy
-updatedBy
-version
+createdAt;
+updatedAt;
+createdBy;
+updatedBy;
+version;
 ```
 
 ---
@@ -61,6 +64,7 @@ version
 ```
 
 Indexes:
+
 - email (unique)
 - phone
 - role
@@ -84,13 +88,7 @@ Indexes:
 
 ```ts
 {
-  _id,
-  name,
-  slug,
-  icon,
-  banner,
-  sortOrder,
-  active
+  (_id, name, slug, icon, banner, sortOrder, active);
 }
 ```
 
@@ -100,13 +98,7 @@ Indexes:
 
 ```ts
 {
-  _id,
-  gameId,
-  name,
-  slug,
-  icon,
-  sortOrder,
-  active
+  (_id, gameId, name, slug, icon, sortOrder, active);
 }
 ```
 
@@ -162,6 +154,7 @@ Compound Index:
 ```
 
 Indexes:
+
 - slug (unique)
 - text(title, heroNames, skinNames, tags, searchKeywords)
 - gameId
@@ -180,11 +173,7 @@ Indexes:
 
 ```ts
 {
-  _id,
-  productId,
-  quantity,
-  status,
-  lastUpdated
+  (_id, productId, quantity, status, lastUpdated);
 }
 ```
 
@@ -194,10 +183,7 @@ Indexes:
 
 ```ts
 {
-  _id,
-  userId,
-  productId,
-  createdAt
+  (_id, userId, productId, createdAt);
 }
 ```
 
@@ -210,10 +196,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  userId,
-  productId,
-  viewedAt
+  (_id, userId, productId, viewedAt);
 }
 ```
 
@@ -223,15 +206,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  title,
-  image,
-  actionType,
-  actionValue,
-  priority,
-  startDate,
-  endDate,
-  active
+  (_id, title, image, actionType, actionValue, priority, startDate, endDate, active);
 }
 ```
 
@@ -241,15 +216,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  title,
-  description,
-  media,
-  mediaType,
-  priority,
-  startDate,
-  endDate,
-  active
+  (_id, title, description, media, mediaType, priority, startDate, endDate, active);
 }
 ```
 
@@ -259,16 +226,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  productId,
-  customerId,
-  rating,
-  review,
-  images,
-  videos,
-  verifiedPurchase,
-  status,
-  createdAt
+  (_id, productId, customerId, rating, review, images, videos, verifiedPurchase, status, createdAt);
 }
 ```
 
@@ -296,15 +254,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  title,
-  body,
-  image,
-  audience,
-  filters,
-  scheduledAt,
-  sentAt,
-  status
+  (_id, title, body, image, audience, filters, scheduledAt, sentAt, status);
 }
 ```
 
@@ -314,13 +264,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  enabled,
-  downPayment,
-  installment,
-  durationMonths,
-  interestRate,
-  terms
+  (_id, enabled, downPayment, installment, durationMonths, interestRate, terms);
 }
 ```
 
@@ -330,16 +274,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  userId,
-  action,
-  entity,
-  entityId,
-  previousData,
-  newData,
-  ipAddress,
-  userAgent,
-  createdAt
+  (_id, userId, action, entity, entityId, previousData, newData, ipAddress, userAgent, createdAt);
 }
 ```
 
@@ -349,10 +284,7 @@ Unique Index:
 
 ```ts
 {
-  _id,
-  userId,
-  keyword,
-  createdAt
+  (_id, userId, keyword, createdAt);
 }
 ```
 
@@ -362,13 +294,7 @@ Unique Index:
 
 ```ts
 {
-  date,
-  totalViews,
-  totalWishlist,
-  totalProducts,
-  totalSearches,
-  popularGames,
-  popularKeywords
+  (date, totalViews, totalWishlist, totalProducts, totalSearches, popularGames, popularKeywords);
 }
 ```
 

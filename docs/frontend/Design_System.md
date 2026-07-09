@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # Product Design Language (Design System)
 
 > Version: 1.0
@@ -63,6 +64,7 @@ Avoid excessive gradients and visual noise.
 Use the typography scale from Impeccable.
 
 Rules:
+
 - Maximum 3 font weights per screen.
 - Consistent heading hierarchy.
 - Body text optimized for readability.
@@ -126,6 +128,7 @@ Core reusable components:
 Mobile-first.
 
 Support:
+
 - Phones
 - Tablets
 - Desktop (admin)
@@ -144,6 +147,7 @@ Support:
 # Definition of Done
 
 Every UI:
+
 - Matches Product Design Language.
 - Follows Impeccable guidance.
 - Uses shared components.

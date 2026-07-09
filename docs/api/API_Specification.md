@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # API Specification (v1)
 
 > API Style: REST
@@ -35,40 +36,40 @@
 
 # Authentication
 
-| Endpoint | Method | Auth |
-|----------|--------|------|
-| /auth/register | POST | No |
-| /auth/login | POST | No |
-| /auth/refresh | POST | Refresh Token |
-| /auth/logout | POST | Yes |
-| /auth/profile | GET | Yes |
-| /auth/profile | PATCH | Yes |
-| /auth/change-password | PATCH | Yes |
-| /auth/forgot-password | POST | No |
-| /auth/reset-password | POST | No |
+| Endpoint              | Method | Auth          |
+| --------------------- | ------ | ------------- |
+| /auth/register        | POST   | No            |
+| /auth/login           | POST   | No            |
+| /auth/refresh         | POST   | Refresh Token |
+| /auth/logout          | POST   | Yes           |
+| /auth/profile         | GET    | Yes           |
+| /auth/profile         | PATCH  | Yes           |
+| /auth/change-password | PATCH  | Yes           |
+| /auth/forgot-password | POST   | No            |
+| /auth/reset-password  | POST   | No            |
 
 ---
 
 # Games
 
-| Endpoint | Method |
-|----------|--------|
-| /games | GET |
-| /games/:id | GET |
-| /admin/games | POST |
-| /admin/games/:id | PATCH |
+| Endpoint         | Method |
+| ---------------- | ------ |
+| /games           | GET    |
+| /games/:id       | GET    |
+| /admin/games     | POST   |
+| /admin/games/:id | PATCH  |
 | /admin/games/:id | DELETE |
 
 ---
 
 # Categories
 
-| Endpoint | Method |
-|----------|--------|
-| /categories | GET |
-| /categories/:id | GET |
-| /admin/categories | POST |
-| /admin/categories/:id | PATCH |
+| Endpoint              | Method |
+| --------------------- | ------ |
+| /categories           | GET    |
+| /categories/:id       | GET    |
+| /admin/categories     | POST   |
+| /admin/categories/:id | PATCH  |
 | /admin/categories/:id | DELETE |
 
 ---
@@ -77,17 +78,17 @@
 
 ## Public
 
-| Endpoint | Method |
-|----------|--------|
-| /products | GET |
-| /products/:id | GET |
-| /products/slug/:slug | GET |
-| /products/search | GET |
-| /products/trending | GET |
-| /products/latest | GET |
-| /products/featured | GET |
-| /products/deals | GET |
-| /products/recommended | GET |
+| Endpoint              | Method |
+| --------------------- | ------ |
+| /products             | GET    |
+| /products/:id         | GET    |
+| /products/slug/:slug  | GET    |
+| /products/search      | GET    |
+| /products/trending    | GET    |
+| /products/latest      | GET    |
+| /products/featured    | GET    |
+| /products/deals       | GET    |
+| /products/recommended | GET    |
 
 ### GET /products
 
@@ -126,13 +127,13 @@
 
 ## Admin Products
 
-| Endpoint | Method |
-|----------|--------|
-| /admin/products | POST |
-| /admin/products/:id | PATCH |
-| /admin/products/:id | DELETE |
-| /admin/products/:id/status | PATCH |
-| /admin/products/bulk | POST |
+| Endpoint                   | Method |
+| -------------------------- | ------ |
+| /admin/products            | POST   |
+| /admin/products/:id        | PATCH  |
+| /admin/products/:id        | DELETE |
+| /admin/products/:id/status | PATCH  |
+| /admin/products/bulk       | POST   |
 
 Validation
 
@@ -146,113 +147,113 @@ Validation
 
 # Wishlist
 
-| Endpoint | Method |
-|----------|--------|
-| /wishlist | GET |
-| /wishlist | POST |
+| Endpoint             | Method |
+| -------------------- | ------ |
+| /wishlist            | GET    |
+| /wishlist            | POST   |
 | /wishlist/:productId | DELETE |
 
 ---
 
 # Search
 
-| Endpoint | Method |
-|----------|--------|
-| /search | GET |
-| /search/suggestions | GET |
-| /search/trending | GET |
+| Endpoint            | Method |
+| ------------------- | ------ |
+| /search             | GET    |
+| /search/suggestions | GET    |
+| /search/trending    | GET    |
 
 ---
 
 # Banners
 
-| Endpoint | Method |
-|----------|--------|
-| /banners | GET |
-| /admin/banners | POST |
-| /admin/banners/:id | PATCH |
+| Endpoint           | Method |
+| ------------------ | ------ |
+| /banners           | GET    |
+| /admin/banners     | POST   |
+| /admin/banners/:id | PATCH  |
 | /admin/banners/:id | DELETE |
 
 ---
 
 # Promotions
 
-| Endpoint | Method |
-|----------|--------|
-| /promotions | GET |
-| /admin/promotions | POST |
-| /admin/promotions/:id | PATCH |
+| Endpoint              | Method |
+| --------------------- | ------ |
+| /promotions           | GET    |
+| /admin/promotions     | POST   |
+| /admin/promotions/:id | PATCH  |
 | /admin/promotions/:id | DELETE |
 
 ---
 
 # Reviews
 
-| Endpoint | Method |
-|----------|--------|
-| /reviews/product/:productId | GET |
-| /admin/reviews | POST |
-| /admin/reviews/:id | PATCH |
-| /admin/reviews/:id | DELETE |
+| Endpoint                    | Method |
+| --------------------------- | ------ |
+| /reviews/product/:productId | GET    |
+| /admin/reviews              | POST   |
+| /admin/reviews/:id          | PATCH  |
+| /admin/reviews/:id          | DELETE |
 
 ---
 
 # Giveaways
 
-| Endpoint | Method |
-|----------|--------|
-| /giveaways | GET |
-| /giveaways/:id | GET |
-| /admin/giveaways | POST |
-| /admin/giveaways/:id | PATCH |
+| Endpoint             | Method |
+| -------------------- | ------ |
+| /giveaways           | GET    |
+| /giveaways/:id       | GET    |
+| /admin/giveaways     | POST   |
+| /admin/giveaways/:id | PATCH  |
 | /admin/giveaways/:id | DELETE |
 
 ---
 
 # Notifications
 
-| Endpoint | Method |
-|----------|--------|
-| /notifications | GET |
-| /notifications/read/:id | PATCH |
-| /admin/notifications | POST |
+| Endpoint                | Method |
+| ----------------------- | ------ |
+| /notifications          | GET    |
+| /notifications/read/:id | PATCH  |
+| /admin/notifications    | POST   |
 
 ---
 
 # Media Upload
 
-| Endpoint | Method |
-|----------|--------|
-| /admin/upload/image | POST |
-| /admin/upload/video | POST |
+| Endpoint            | Method |
+| ------------------- | ------ |
+| /admin/upload/image | POST   |
+| /admin/upload/video | POST   |
 
 ---
 
 # Analytics (Admin)
 
-| Endpoint | Method |
-|----------|--------|
-| /admin/analytics/dashboard | GET |
-| /admin/analytics/products | GET |
-| /admin/analytics/search | GET |
-| /admin/analytics/users | GET |
+| Endpoint                   | Method |
+| -------------------------- | ------ |
+| /admin/analytics/dashboard | GET    |
+| /admin/analytics/products  | GET    |
+| /admin/analytics/search    | GET    |
+| /admin/analytics/users     | GET    |
 
 ---
 
 # HTTP Status Codes
 
-| Code | Meaning |
-|------|---------|
-|200|Success|
-|201|Created|
-|400|Validation Error|
-|401|Unauthorized|
-|403|Forbidden|
-|404|Not Found|
-|409|Conflict|
-|422|Invalid Data|
-|429|Rate Limited|
-|500|Internal Server Error|
+| Code | Meaning               |
+| ---- | --------------------- |
+| 200  | Success               |
+| 201  | Created               |
+| 400  | Validation Error      |
+| 401  | Unauthorized          |
+| 403  | Forbidden             |
+| 404  | Not Found             |
+| 409  | Conflict              |
+| 422  | Invalid Data          |
+| 429  | Rate Limited          |
+| 500  | Internal Server Error |
 
 ---
 

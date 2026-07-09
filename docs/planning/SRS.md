@@ -11,55 +11,55 @@ filtering, promotions, and a fully manageable admin dashboard.
 
 ## Objectives
 
--   Premium mobile-first experience
--   Fast product discovery
--   Powerful search
--   Easy inventory management
--   Highly scalable architecture
+- Premium mobile-first experience
+- Fast product discovery
+- Powerful search
+- Easy inventory management
+- Highly scalable architecture
 
-------------------------------------------------------------------------
+---
 
 # User Roles
 
 ## Customer
 
--   Register/Login
--   Browse products
--   Search & filter
--   View product details
--   Wishlist
--   Contact seller via WhatsApp
--   Receive notifications
+- Register/Login
+- Browse products
+- Search & filter
+- View product details
+- Wishlist
+- Contact seller via WhatsApp
+- Receive notifications
 
 ## Administrator
 
--   Manage products
--   Manage categories
--   Manage banners
--   Manage promotions
--   Manage giveaways
--   Manage reviews
--   Manage notifications
--   Manage search tags
+- Manage products
+- Manage categories
+- Manage banners
+- Manage promotions
+- Manage giveaways
+- Manage reviews
+- Manage notifications
+- Manage search tags
 
-------------------------------------------------------------------------
+---
 
 # Functional Requirements
 
 ## Home
 
--   Banner slider
--   Search bar
--   Featured products
--   Latest stock
--   Best deals
--   Trending products
--   Game categories
+- Banner slider
+- Search bar
+- Featured products
+- Latest stock
+- Best deals
+- Trending products
+- Game categories
 
 ## Categories
 
--   Separate page per game
--   Admin can add future games dynamically
+- Separate page per game
+- Admin can add future games dynamically
 
 ## Search
 
@@ -70,119 +70,119 @@ button
 
 ## Product Details
 
--   Images
--   Optional videos
--   Price
--   Discount
--   Description
--   Heroes
--   Skins
--   Rank
--   Server
--   Account level
--   Battle points
--   Diamonds
--   Product ID
--   Availability
--   Search tags
+- Images
+- Optional videos
+- Price
+- Discount
+- Description
+- Heroes
+- Skins
+- Rank
+- Server
+- Account level
+- Battle points
+- Diamonds
+- Product ID
+- Availability
+- Search tags
 
 ## EMI
 
--   Availability
--   Down payment
--   Installments
--   Duration
--   Terms
+- Availability
+- Down payment
+- Installments
+- Duration
+- Terms
 
 ## WhatsApp
 
--   Buy
--   Support
--   Questions
--   Out-of-stock redirect
+- Buy
+- Support
+- Questions
+- Out-of-stock redirect
 
 ## Promotions
 
--   Videos
--   Announcements
--   Offers
--   Events
+- Videos
+- Announcements
+- Offers
+- Events
 
 ## Feedback
 
--   Reviews
--   Images
--   Videos
--   Ratings
+- Reviews
+- Images
+- Videos
+- Ratings
 
 ## Giveaways
 
--   Active
--   Upcoming
--   Rules
--   Winners
--   Countdown
--   Entry instructions
+- Active
+- Upcoming
+- Rules
+- Winners
+- Countdown
+- Entry instructions
 
 ## Wishlist
 
--   Save/remove products
+- Save/remove products
 
 ## Recently Viewed
 
--   Browsing history
+- Browsing history
 
 ## Recommendations
 
--   Similar
--   Popular
--   Recently added
+- Similar
+- Popular
+- Recently added
 
 ## Filters
 
--   Game
--   Price
--   Hero
--   Skin
--   Rank
--   Collector
--   Availability
--   EMI
+- Game
+- Price
+- Hero
+- Skin
+- Rank
+- Collector
+- Availability
+- EMI
 
 ## Notifications
 
--   New stock
--   Flash sales
--   Discounts
--   Giveaways
--   Promotions
+- New stock
+- Flash sales
+- Discounts
+- Giveaways
+- Promotions
 
 ## Admin Dashboard
 
--   CRUD products
--   Manage categories
--   Upload media
--   Manage banners
--   Manage promotions
--   Manage feedback
--   Manage giveaways
--   Manage notifications
--   Manage tags
--   Update prices
+- CRUD products
+- Manage categories
+- Upload media
+- Manage banners
+- Manage promotions
+- Manage feedback
+- Manage giveaways
+- Manage notifications
+- Manage tags
+- Update prices
 
-------------------------------------------------------------------------
+---
 
 # Non-Functional Requirements
 
--   Fast loading
--   Responsive
--   Secure authentication
--   Optimized media
--   Smooth animations
--   Scalable architecture
--   Easy future expansion
+- Fast loading
+- Responsive
+- Secure authentication
+- Optimized media
+- Smooth animations
+- Scalable architecture
+- Easy future expansion
 
-------------------------------------------------------------------------
+---
 
 # Future Scalability
 

@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # Admin Panel Specification
 
 > Version: 1.0
@@ -45,6 +46,7 @@ Dashboard
 # Dashboard
 
 Widgets:
+
 - Total Products
 - In Stock
 - Out of Stock
@@ -55,6 +57,7 @@ Widgets:
 - Notifications Sent
 
 Charts:
+
 - Product Views
 - Wishlist Growth
 - Daily Search Volume
@@ -65,6 +68,7 @@ Charts:
 # Products
 
 ## List
+
 - Pagination
 - Search
 - Filters
@@ -72,6 +76,7 @@ Charts:
 - Sort
 
 ## CRUD
+
 - Create
 - Edit
 - Soft Delete
@@ -82,21 +87,25 @@ Charts:
 ## Product Editor
 
 General
+
 - Title
 - Slug
 - SKU
 - Description
 
 Game
+
 - Game
 - Category
 
 Pricing
+
 - Price
 - Discount
 - EMI
 
 Account Details
+
 - Rank
 - Heroes
 - Skins
@@ -106,10 +115,12 @@ Account Details
 - Diamonds
 
 Media
+
 - Images
 - Videos
 
 Visibility
+
 - Featured
 - Trending
 - Latest
@@ -117,6 +128,7 @@ Visibility
 - Availability
 
 SEO
+
 - Meta title
 - Meta description
 - Search keywords
@@ -201,12 +213,14 @@ SEO
 # Users
 
 View only (Phase 1)
+
 - Profile
 - Status
 - Last login
 - Wishlist count
 
 Future:
+
 - Suspend
 - Reset password
 - Role management
@@ -227,6 +241,7 @@ Future:
 # Audit Logs
 
 Track:
+
 - Login
 - Product changes
 - Banner updates
@@ -252,15 +267,18 @@ Immutable records.
 # Permissions
 
 Roles:
+
 - ADMIN
 - MODERATOR
 
 Examples:
 
 ADMIN
+
 - Full access
 
 MODERATOR
+
 - Products
 - Reviews
 - Giveaways
@@ -284,6 +302,7 @@ MODERATOR
 # Definition of Done
 
 Every page must:
+
 - Validate input
 - Handle API errors
 - Respect RBAC

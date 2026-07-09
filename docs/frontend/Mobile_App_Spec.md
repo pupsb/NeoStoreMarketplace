@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # Mobile App Specification
 
 > Version: 1.0
@@ -34,6 +35,7 @@ Splash
 ```
 
 Stack screens:
+
 - Product Details
 - Game Details
 - Promotions
@@ -47,11 +49,13 @@ Stack screens:
 # Screens
 
 ## Splash
+
 - App initialization
 - Token refresh
 - Remote config
 
 ## Home
+
 - Banner carousel
 - Search
 - Featured
@@ -61,17 +65,20 @@ Stack screens:
 - Categories
 
 ## Categories
+
 - Game list
 - Filters
 - Sorting
 
 ## Search
+
 - Instant suggestions
 - Recent searches
 - Trending keywords
 - Empty state
 
 ## Product Details
+
 - Image gallery
 - Video
 - Specifications
@@ -80,11 +87,13 @@ Stack screens:
 - WhatsApp CTA
 
 ## Wishlist
+
 - Saved products
 - Remove
 - Share
 
 ## Profile
+
 - Account
 - Notifications
 - Theme
@@ -96,6 +105,7 @@ Stack screens:
 # State Management
 
 Global:
+
 - Auth
 - User
 - Wishlist
@@ -103,9 +113,11 @@ Global:
 - Theme
 
 Server State:
+
 - React Query
 
 Local:
+
 - Component state only
 
 ---
@@ -113,6 +125,7 @@ Local:
 # Offline Strategy
 
 Cache:
+
 - Games
 - Categories
 - Home feed
@@ -135,6 +148,7 @@ Retry mutations when connectivity returns.
 # Push Notifications
 
 Handle:
+
 - New stock
 - Promotions
 - Giveaways
@@ -187,6 +201,7 @@ Deep-link into relevant screen.
 # Analytics Events
 
 Track:
+
 - App open
 - Search
 - Product view
@@ -199,6 +214,7 @@ Track:
 # Definition of Done
 
 Every screen:
+
 - Uses design system
 - Uses typed API client
 - Handles loading/error/empty states

@@ -1,246 +1,251 @@
-# TopNotch Marketplace
-# Project Structure Specification
+# Project Structure (Version 2)
 
-> Version: 1.0
+> Status: Canonical Repository Layout
 
-## Objective
+## Purpose
 
-Define a scalable monorepo structure for the backend, admin panel, mobile app, and shared code. The layout is optimized for AI-assisted development and long-term maintainability.
+Defines the official repository structure, ownership boundaries, naming conventions, and folder responsibilities for the Marketplace Platform monorepo.
 
 ---
 
 # Repository Layout
 
 ```text
-topnotch-marketplace/
-│
+MarketplacePlatform/
+├── AGENTS.md
+├── README.md
+├── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
 ├── apps/
 │   ├── backend/
 │   ├── admin/
 │   └── mobile/
-│
 ├── packages/
-│   ├── shared-types/
 │   ├── ui/
-│   ├── utils/
-│   ├── config/
+│   ├── shared-types/
+│   ├── shared-utils/
+│   ├── shared-config/
 │   └── eslint-config/
-│
 ├── docs/
-├── scripts/
-├── .github/
-└── package.json
+│   ├── planning/
+│   ├── architecture/
+│   ├── database/
+│   ├── api/
+│   ├── frontend/
+│   ├── security/
+│   ├── standards/
+│   └── adr/
+├── specs/
+│   ├── auth/
+│   ├── users/
+│   ├── games/
+│   ├── categories/
+│   ├── products/
+│   ├── uploads/
+│   ├── search/
+│   ├── wishlist/
+│   ├── reviews/
+│   ├── promotions/
+│   ├── giveaways/
+│   ├── notifications/
+│   └── analytics/
+├── infra/
+│   ├── docker/
+│   ├── nginx/
+│   ├── github/
+│   └── scripts/
+└── tools/
 ```
+
+## apps/
+
+### backend
+
+NestJS API only.
+
+Contains:
+
+- src/
+- test/
+- prisma (future if needed)
+- config/
+- main.ts
+- app.module.ts
+
+### admin
+
+React + Vite administrative application.
+
+### mobile
+
+Expo React Native application.
 
 ---
 
-# Backend Structure
+## packages/
 
-```text
-apps/backend/src/
-├── modules/
-│   ├── auth/
-│   ├── users/
-│   ├── products/
-│   ├── games/
-│   ├── categories/
-│   ├── search/
-│   ├── wishlist/
-│   ├── banners/
-│   ├── promotions/
-│   ├── reviews/
-│   ├── giveaways/
-│   ├── notifications/
-│   ├── uploads/
-│   └── analytics/
-│
-├── shared/
-├── config/
-├── app.ts
-└── server.ts
-```
+### ui
+
+Reusable UI components.
+
+### shared-types
+
+Shared DTOs, enums and interfaces.
+
+### shared-utils
+
+Framework-agnostic helpers.
+
+### shared-config
+
+Shared constants and configuration.
+
+### eslint-config
+
+Centralized lint rules.
+
+---
+
+## docs/
+
+Human-readable architecture and planning.
+
+No implementation code.
+
+---
+
+## specs/
+
+AI implementation specifications.
 
 Each module contains:
 
 ```text
-module/
-├── controller.ts
-├── service.ts
-├── repository.ts
-├── routes.ts
-├── model.ts
-├── validator.ts
-├── dto.ts
-├── types.ts
-└── tests/
+SPEC.md
+API.md
+VALIDATION.md
+DATABASE.md
+TEST_PLAN.md
+CHECKLIST.md
 ```
 
 ---
 
-# Admin Structure
+## Backend Module Layout
 
 ```text
-apps/admin/src/
-├── api/
-├── assets/
-├── components/
-├── features/
-├── hooks/
-├── layouts/
-├── pages/
-├── routes/
-├── store/
-├── types/
-└── utils/
+modules/
+auth/
+users/
+games/
+categories/
+products/
+uploads/
+search/
+wishlist/
+reviews/
+promotions/
+giveaways/
+notifications/
+analytics/
 ```
 
----
+Each module owns:
 
-# Mobile Structure
-
-```text
-apps/mobile/src/
-├── api/
-├── assets/
-├── components/
-├── features/
-├── hooks/
-├── navigation/
-├── screens/
-├── services/
-├── store/
-├── theme/
-├── types/
-└── utils/
-```
+- controller
+- service
+- repository
+- dto
+- validators
+- schemas
+- tests
 
 ---
 
-# Shared Packages
+## Naming Standards
 
-## shared-types
-- API DTOs
-- enums
-- interfaces
+Folders:
 
-## ui
-- reusable UI components
+- kebab-case
 
-## utils
-- helper functions
-- validation helpers
-- formatters
+Files:
 
-## config
-- constants
-- environment configuration
+- kebab-case
 
----
+React Components:
 
-# Naming Conventions
+- PascalCase
 
-- folders: kebab-case
-- files: kebab-case
-- React components: PascalCase
-- interfaces: PascalCase
-- enums: PascalCase
-- variables/functions: camelCase
-- constants: UPPER_SNAKE_CASE
+Interfaces:
+
+- PascalCase
+
+Variables:
+
+- camelCase
+
+Constants:
+
+- UPPER_SNAKE_CASE
 
 ---
 
-# Git Branch Strategy
+## Dependency Rules
 
-```text
-main
-develop
+Allowed:
 
-feature/auth
-feature/products
-feature/search
-feature/admin-dashboard
+Controller → Service
 
+Service → Repository
+
+Repository → MongoDB
+
+Forbidden:
+
+Controller → Database
+
+Controller → Repository
+
+Module → Another Module Database
+
+---
+
+## Documentation Rules
+
+Architecture changes require:
+
+- ADR update
+- Relevant documentation update
+- Module spec update
+
+---
+
+## Git Strategy
+
+Branches:
+
+feature/*
+fix/*
 hotfix/*
 release/*
-```
+
+Conventional commits:
+
+feat:
+fix:
+docs:
+refactor:
+test:
+chore:
 
 ---
 
-# Environment Files
+## Definition of Done
 
-```text
-.env
-.env.local
-.env.development
-.env.production
-.env.test
-```
+Repository changes are complete only if:
 
-Never commit secrets.
-
----
-
-# Coding Standards
-
-- TypeScript strict mode
-- ESLint
-- Prettier
-- Husky
-- Conventional Commits
-- Feature-first organization
-- No circular dependencies
-
----
-
-# Dependency Rules
-
-Controllers -> Services
-
-Services -> Repositories
-
-Repositories -> Database
-
-Never bypass layers.
-
----
-
-# CI/CD
-
-GitHub Actions
-
-Pipeline:
-1. Install
-2. Lint
-3. Type Check
-4. Unit Tests
-5. Build
-6. Deploy
-
----
-
-# Documentation
-
-```text
-docs/
-01_SRS.md
-02_Feature_Prioritization.md
-03_HLD.md
-04_Database_Design.md
-05_API_Specification.md
-06_Backend_Architecture.md
-07_Project_Structure.md
-08_Mongoose_Schema_Spec.md
-09_Admin_Panel_Spec.md
-10_Mobile_App_Spec.md
-```
-
----
-
-# Development Principles
-
-- API-first
-- Mobile-first
-- Shared business logic
-- Modular design
-- Production-ready from day one
-- AI-friendly folder organization
+- Folder ownership is respected.
+- Architecture boundaries are maintained.
+- Documentation is updated.
+- No circular dependencies are introduced.

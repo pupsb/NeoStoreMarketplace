@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  mongodb_dev:
+    image: mongo:6.0
+    container_name: topnotch_mongodb_dev
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_dev_data:/data/db
+
+  redis_dev:
+    image: redis:7-alpine
+    container_name: topnotch_redis_dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+
+volumes:
+  mongo_dev_data:
+  redis_dev_data:

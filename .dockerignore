@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+pnpm-debug.log
+yarn-debug.log
+.turbo
+dist
+build
+.next
+.git
+.husky
+C:\Users\iromn\.gemini
+C:/Users/iromn/.gemini

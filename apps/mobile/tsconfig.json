@@ -1,0 +1,14 @@
+{
+  "extends": "../../packages/shared-config/tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./",
+    "baseUrl": ".",
+    "paths": {
+      "@shared/types": ["../../packages/shared-types/dist/index.d.ts"],
+      "@shared/utils": ["../../packages/shared-utils/dist/index.d.ts"],
+      "@ui": ["../../packages/ui/dist/index.d.ts"]
+    }
+  },
+  "include": ["App.tsx", "src/**/*"]
+}

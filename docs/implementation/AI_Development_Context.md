@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # AI Development Context
 
 > Version: 1.0
@@ -30,6 +31,7 @@ If documents conflict, follow the higher priority document.
 # Tech Stack
 
 Backend:
+
 - Node.js
 - Express
 - TypeScript
@@ -37,22 +39,27 @@ Backend:
 - Mongoose
 
 Frontend:
+
 - React Native (Expo)
 - React (Admin)
 - TypeScript
 - Tailwind / NativeWind
 
 Validation:
+
 - Zod
 
 State:
+
 - React Query
 - Zustand
 
 Media:
+
 - Cloudinary
 
 Notifications:
+
 - Firebase Cloud Messaging
 
 ---
@@ -68,6 +75,7 @@ Route
 → Database
 
 Never:
+
 - Query MongoDB from controllers
 - Put business logic in routes
 - Hardcode business values
@@ -78,6 +86,7 @@ Never:
 # Security Rules
 
 Always:
+
 - Validate input with Zod
 - Hash passwords (Argon2id preferred)
 - Enforce RBAC
@@ -87,6 +96,7 @@ Always:
 - Record audit logs for admin actions
 
 Never:
+
 - Expose password hashes
 - Log secrets or tokens
 - Trust client roles
@@ -141,6 +151,7 @@ Never:
 # Testing Requirements
 
 Every feature includes:
+
 - Unit tests
 - Integration tests (where applicable)
 - Validation tests
@@ -151,6 +162,7 @@ Every feature includes:
 # Performance
 
 Targets:
+
 - Fast API responses
 - Lazy loading
 - Image optimization
@@ -162,6 +174,7 @@ Targets:
 # Definition of Done
 
 A feature is complete only if:
+
 - Matches specification
 - Compiles without warnings
 - Passes linting
@@ -177,6 +190,7 @@ A feature is complete only if:
 # AI Output Rules
 
 When generating code:
+
 1. Explain assumptions.
 2. Keep modules focused.
 3. Prefer maintainability over cleverness.
@@ -189,8 +203,9 @@ When generating code:
 # Long-Term Goal
 
 The codebase should be capable of growing into:
+
 - Multi-vendor marketplace
 - Web + Mobile platform
 - AI-powered recommendations
 - High-scale SaaS
-without requiring architectural rewrites.
+  without requiring architectural rewrites.

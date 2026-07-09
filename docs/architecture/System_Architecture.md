@@ -1,11 +1,10 @@
-# TopNotch Marketplace
-# System Architecture
+# System Architecture (Version 2)
 
-> Version: 1.0
+> Status: Canonical Architecture Blueprint
 
 ## Purpose
 
-This document is the master engineering blueprint for the platform.
+Defines the overall architecture of the Marketplace Platform and acts as the master blueprint for backend, admin, mobile, infrastructure, and future scaling.
 
 ---
 
@@ -13,244 +12,202 @@ This document is the master engineering blueprint for the platform.
 
 - Modular Monolith
 - API First
-- Domain Driven Modules
-- Event Ready
-- Cloud Native
 - Mobile First
+- Domain-Oriented Design
 - Security by Design
+- Event-Ready
+- AI-Friendly Engineering
 
 ---
 
-# C4 - Context
+# High-Level Components
 
 ```text
-Customers
-      \
-       \         +----------------+
-        +------> | Mobile App     |
-        |        +----------------+
-        |                 |
-Admin --+------> +----------------+
-                 | Admin Panel    |
-                 +----------------+
-                          |
-                     HTTPS REST
-                          |
-                 +----------------+
-                 | Backend API    |
-                 +----------------+
-                    |    |      |
-              MongoDB Cloudinary Firebase
+Mobile App (Expo)
+        |
+Admin Panel (React)
+        |
+   HTTPS / REST API
+        |
+   NestJS Backend
+        |
++---------------------------+
+| Domain Modules            |
+| Auth                      |
+| Users                     |
+| Games                     |
+| Categories                |
+| Products                  |
+| Search                    |
+| Uploads                   |
+| Reviews                   |
+| Wishlist                  |
+| Promotions                |
+| Giveaways                 |
+| Notifications             |
+| Analytics                 |
++---------------------------+
+        |
+ Repository Layer
+        |
+ MongoDB
 ```
 
 ---
 
-# Container View
+# Monorepo Layout
 
 ```text
 apps/
-├── mobile
-├── admin
-└── backend
+  backend/
+  admin/
+  mobile/
 
-Infrastructure
-├── MongoDB
-├── Cloudinary
-├── Firebase FCM
-└── Redis (Phase 2)
+packages/
+  shared-types/
+  shared-utils/
+  shared-config/
+  ui/
+
+docs/
+specs/
+infra/
 ```
 
 ---
 
-# Internal Modules
+# Request Lifecycle
 
-- Authentication
-- Users
-- Games
-- Categories
-- Products
-- Search
-- Wishlist
-- Reviews
-- Promotions
-- Giveaways
-- Notifications
-- Uploads
-- Analytics
+Request
+→ Guard
+→ Interceptor
+→ Validation Pipe
+→ Controller
+→ Service
+→ Repository
+→ MongoDB
+→ Response
+
+---
+
+# Module Rules
 
 Each module owns:
-- Models
-- Business Logic
-- APIs
+
+- Controllers
+- Services
+- DTOs
 - Validation
+- Repository
+- Database models
 - Tests
 
-Modules communicate only through services/events.
+Modules communicate only through services or published events.
 
 ---
 
-# Dependency Rules
+# Infrastructure
 
-```text
-Route
- ↓
-Controller
- ↓
-Service
- ↓
-Repository
- ↓
-MongoDB
-```
+Backend:
 
-Forbidden:
-- Controller → Database
-- Route → Service bypass
-- Module accessing another module's database directly
+- NestJS
+- MongoDB
+- Mongoose
 
----
+Supporting Services:
 
-# Event Flow
-
-Example:
-
-```text
-Admin Publishes Product
-        ↓
-Product Module
-        ↓
-ProductCreated Event
-        ├── Search Index Update
-        ├── Notification Queue
-        └── Analytics Counter
-```
-
-Implement synchronously first, migrate to events/BullMQ later.
-
----
-
-# Caching Strategy
-
-Phase 1
-- No cache
-
-Phase 2
 - Redis
-- Product cache
-- Search cache
-- Banner cache
+- BullMQ
+- Cloudinary
+- Firebase Cloud Messaging
+
+Development:
+
+- Docker Compose
+
+Production:
+
+- Docker
+- Nginx
+- GitHub Actions CI/CD
 
 ---
 
 # Search Strategy
 
-Current:
-- MongoDB text indexes
+Phase 1:
 
-Future:
+- MongoDB Text Search
+
+Phase 2:
+
 - Meilisearch
 
-Abstract search behind SearchService.
+Search implementation must be abstracted behind a SearchService.
 
 ---
 
 # Background Jobs
 
-Future workers:
+BullMQ + Redis will process:
+
 - Notifications
 - Search indexing
 - Image optimization
 - Analytics aggregation
-- Cleanup tasks
-
-Technology:
-- BullMQ + Redis
+- Scheduled tasks
 
 ---
 
 # Observability
 
 Logging:
+
 - Pino
 
-Metrics:
-- Prometheus compatible (future)
-
-Tracing:
-- OpenTelemetry ready
-
 Health Endpoints:
+
 - /health
 - /ready
 
+Future:
+
+- OpenTelemetry
+- Prometheus metrics
+
 ---
 
-# Configuration
+# Security
 
-Environment variables only.
-
-Required:
-- Database URI
-- JWT secrets
-- Cloudinary credentials
-- Firebase credentials
-- Redis URL (future)
+- JWT Authentication
+- RBAC
+- Audit Logging
+- Zod Validation
+- Helmet
+- Rate Limiting
+- Secure Secrets Management
 
 ---
 
 # Scalability Roadmap
 
-## Stage 1
-- 0–10k users
-- Single backend
-- Single MongoDB
+Stage 1
 
-## Stage 2
-- 10k–100k users
-- Redis
+- Single NestJS instance
+- Single MongoDB database
+
+Stage 2
+
+- Redis caching
 - Background workers
 - CDN
 
-## Stage 3
-- 100k–1M users
-- MongoDB replica set
-- Load balancer
+Stage 3
+
 - Multiple backend instances
+- MongoDB replica set
 - Dedicated search service
-
----
-
-# Deployment
-
-Development
-- Docker Compose
-
-Production
-- Docker
-- Nginx
-- Reverse Proxy
-- HTTPS
-- CI/CD
-
----
-
-# Disaster Recovery
-
-- Daily backups
-- Restore testing
-- Immutable audit logs
-- Secrets management
-- Infrastructure as code (future)
-
----
-
-# Non-Functional Targets
-
-- API response <300ms (cached <100ms)
-- 99.9% availability
-- Horizontal scalability
-- Zero hardcoded business data
-- Secure by default
+- Horizontal scaling
 
 ---
 
@@ -259,26 +216,25 @@ Production
 - SOLID
 - DRY
 - KISS
-- Feature-first organization
-- Testable services
 - Explicit contracts
-- Security-first
-- AI-friendly architecture
+- Testability
+- Security first
+- Feature-first organization
 
 ---
 
-# Next Development Order
+# Development Order
 
-1. Monorepo setup
-2. Backend foundation
-3. Authentication
-4. Games
-5. Categories
-6. Products
-7. Search
-8. Admin Panel
-9. Mobile App
-10. Notifications
-11. Reviews
-12. Promotions
-13. Deployment
+1. Repository
+2. Monorepo
+3. Backend Foundation
+4. Admin Foundation
+5. Mobile Foundation
+6. Shared Infrastructure
+7. Authentication
+8. Games
+9. Categories
+10. Products
+11. Search
+12. Remaining modules
+13. Production Hardening

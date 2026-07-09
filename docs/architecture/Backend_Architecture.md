@@ -1,199 +1,124 @@
-# TopNotch Marketplace
-# Backend Architecture
+# Backend Architecture (Version 2)
 
-> Version: 1.0
+> Status: Canonical Backend Blueprint
 
-## Goals
+## Purpose
+
+Defines the backend architecture for the Marketplace Platform. All backend development must conform to this document.
+
+---
+
+# Technology Stack
+
+- NestJS
+- TypeScript
+- MongoDB
+- Mongoose
+- Redis
+- BullMQ
+- Passport
+- JWT
+- Zod
+- Pino
+- Helmet
+- Swagger
+
+---
+
+# Design Principles
 
 - Modular Monolith
-- Clean Architecture
 - Feature-first organization
-- Easy AI-assisted development
-- Future microservice extraction
-
----
-
-# Architecture Overview
-
-```text
-Client
-   │
-Routes
-   │
-Controllers
-   │
-Services
-   │
-Repositories
-   │
-MongoDB
-```
-
-Cross-cutting layers:
-
-- Authentication
-- Authorization (RBAC)
-- Validation
-- Logging
-- Error Handling
-- File Storage
-- Notifications
-
----
-
-# Feature Modules
-
-```text
-src/
-├── modules/
-│   ├── auth/
-│   ├── users/
-│   ├── games/
-│   ├── categories/
-│   ├── products/
-│   ├── search/
-│   ├── wishlist/
-│   ├── promotions/
-│   ├── reviews/
-│   ├── giveaways/
-│   ├── banners/
-│   ├── notifications/
-│   ├── uploads/
-│   └── analytics/
-├── shared/
-├── config/
-├── app.ts
-└── server.ts
-```
-
-Each module owns:
-- model
-- repository
-- service
-- controller
-- routes
-- validators
-- DTOs
-- types
-- tests
+- Dependency Injection
+- Repository Pattern
+- SOLID
+- Security by Design
+- Test-first mindset
 
 ---
 
 # Request Lifecycle
 
-```text
 HTTP Request
-    ↓
-Express Route
-    ↓
-Authentication
-    ↓
-RBAC
-    ↓
-Validation
-    ↓
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-MongoDB
-    ↓
-Response Formatter
-```
+→ Middleware
+→ Guard
+→ Interceptor (pre)
+→ Validation Pipe
+→ Controller
+→ Service
+→ Repository
+→ MongoDB
+→ Service
+→ Interceptor (post)
+→ Response
 
 ---
 
-# Layer Responsibilities
+# Module Structure
 
-## Controller
-- Parse request
-- Call service
-- Return response
-- No business logic
+Every module contains:
 
-## Service
-- Business rules
-- Transactions
-- Calls repositories
-- Emits events
+- module.ts
+- controller.ts
+- service.ts
+- repository.ts
+- dto/
+- validators/
+- schemas/
+- interfaces/
+- tests/
 
-## Repository
-- Database access only
-- Aggregations
-- Queries
-- Pagination
-
-Never access Mongoose directly from controllers.
+No business logic outside services.
 
 ---
 
-# Shared Components
+# Shared Modules
 
-```text
-shared/
-├── auth/
-├── cache/
-├── constants/
-├── database/
-├── errors/
-├── events/
-├── logger/
-├── middleware/
-├── responses/
-├── storage/
-├── utils/
-└── validators/
-```
-
----
-
-# Validation
-
-Use Zod for:
-- request body
-- params
-- query
-- environment variables
-
-Reject invalid requests before controllers.
+- Config
+- Logger
+- Database
+- Auth
+- Common
+- Health
+- Queue
+- Storage
 
 ---
 
 # Authentication
 
-- JWT Access Token
-- Refresh Token
-- Password hashing (bcrypt)
-- Optional device tracking
+- JWT access tokens
+- Refresh token rotation
+- Passport strategies
+- RBAC Guards
+- Ownership Guards
+- Audit logging
 
 ---
 
-# Authorization
+# Validation
 
-Roles:
-- ADMIN
-- MODERATOR
-- CUSTOMER
-
-RBAC middleware checks permissions before controllers.
+- Zod schemas
+- Global validation pipe
+- Reject unknown fields
+- Validate ObjectIds
+- Sanitize input
 
 ---
 
 # Error Handling
 
-Centralized error middleware.
+Global exception filter.
 
-Standard format:
+Standard error response:
 
-```json
-{
-  "success": false,
-  "message": "Validation failed",
-  "errors": []
-}
-```
+- statusCode
+- error
+- message
+- requestId
+- timestamp
+
+Never expose stack traces in production.
 
 ---
 
@@ -202,98 +127,117 @@ Standard format:
 Use Pino.
 
 Log:
-- requests
-- responses
-- errors
-- admin actions
-- authentication events
+
+- Requests
+- Errors
+- Admin actions
+- Security events
+
+Never log secrets or credentials.
 
 ---
 
-# File Uploads
+# Data Access
 
-Client
-→ Upload API
-→ Cloudinary
-→ Store URL in MongoDB
+Repositories are the only layer that interacts with MongoDB.
 
-Never store binary files in MongoDB.
+Rules:
 
----
-
-# Search
-
-Current:
-- MongoDB text indexes
-
-Future:
-- Meilisearch
-
-Service abstraction prevents frontend changes.
+- No queries inside controllers
+- No queries inside services except through repositories
+- Proper indexes required
+- Soft deletes supported
 
 ---
 
 # Background Jobs
 
-Queue-ready modules:
-- notifications
-- analytics
-- image processing
-- search indexing
+BullMQ queues:
 
-Initially synchronous, later migrate to BullMQ + Redis.
+- Notifications
+- Image processing
+- Search indexing
+- Analytics
+- Scheduled maintenance
 
 ---
 
-# Configuration
+# Security
 
-Environment files:
+Mandatory:
+
+- Helmet
+- CORS allowlist
+- Rate limiting
+- RBAC
+- JWT
+- Audit logging
+- Input validation
+
+---
+
+# Testing
+
+Every module includes:
+
+- Unit tests
+- Repository tests
+- Controller tests
+- Integration tests (where applicable)
+
+---
+
+# Performance
+
+- Pagination
+- Projection
+- Efficient indexes
+- Lean queries where appropriate
+- Avoid unnecessary populate()
+
+---
+
+# Folder Layout
 
 ```text
-.env
-.env.development
-.env.production
-.env.test
+apps/backend/src/
+
+common/
+config/
+modules/
+
+modules/
+  auth/
+  users/
+  games/
+  categories/
+  products/
+  uploads/
+  search/
+  reviews/
+  wishlist/
+  promotions/
+  giveaways/
+  notifications/
+  analytics/
+
+main.ts
+app.module.ts
 ```
 
 ---
 
-# Coding Standards
+# Definition of Done
 
-- TypeScript strict mode
-- ESLint
-- Prettier
-- Feature-first folders
-- No business logic in controllers
-- Repository pattern
-- DTOs for API contracts
-- Named exports
-- Async/await only
+A backend feature is complete only if:
 
----
-
-# Testing Strategy
-
-- Unit tests (services)
-- Integration tests (repositories)
-- API tests (controllers)
-- End-to-end tests (critical flows)
-
----
-
-# Scalability Roadmap
-
-Phase 1:
-- Modular monolith
-
-Phase 2:
-- Redis
-- BullMQ
-
-Phase 3:
-- Extract Search service
-- Extract Notification service
-- CDN
-- Read replicas
-
-This architecture keeps the project simple for a solo developer while allowing future growth without major rewrites.
+- Compiles successfully
+- Passes lint
+- Passes tests
+- Follows module architecture
+- Includes validation
+- Includes security
+- Includes logging
+- Uses repositories
+- Is documented
+- Is production-ready

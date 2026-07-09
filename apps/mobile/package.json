@@ -1,0 +1,17 @@
+{
+  "name": "@topnotch/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint App.tsx"
+  },
+  "dependencies": {
+    "@topnotch/shared-types": "workspace:*",
+    "@topnotch/shared-utils": "workspace:*",
+    "@topnotch/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

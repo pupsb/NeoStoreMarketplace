@@ -48,7 +48,9 @@ MarketplacePlatform/
 │   ├── frontend/           # Mobile & Admin panel specifications
 │   ├── security/           # Threat modeling & security guidelines
 │   ├── implementation/     # AI context guidelines
-│   └── adr/                # Architectural Decision Records (ADRs)
+│   ├── adr/                # Architectural Decision Records (ADRs)
+│   ├── archive/            # Superseded historical documentation
+│   └── standards/          # Reorganized engineering standard guides
 │
 ├── specs/                  # Feature and module domain specifications
 │   ├── auth/               # Authentication specs
@@ -63,16 +65,6 @@ MarketplacePlatform/
 │   ├── giveaways/          # Contests and giveaways specs
 │   ├── reviews/            # Reviews and ratings specs
 │   └── notifications/      # FCM notifications specs
-│
-├── standards/              # Development guidelines and compliance criteria
-│   ├── architecture.md     # Layer compliance (Route -> Controller -> Service -> Repo -> DB)
-│   ├── api.md              # REST API standards and error structures
-│   ├── coding.md           # TypeScript and file conventions
-│   ├── git.md              # Branch naming and commit message rules
-│   ├── performance.md      # Pagination, caching, indexing guidelines
-│   ├── security.md         # Zod validation, sanitization, encryption
-│   ├── testing.md          # Unit, integration and validation specs
-│   └── ui.md               # Design system and accessibility rules
 │
 ├── infra/                  # Infrastructure configurations
 │   ├── docker/             # Dockerfiles & docker-compose configurations
@@ -110,6 +102,16 @@ All core project specs and architectural designs are located in the [docs/](file
   - [Security Architecture](file:///d:/GameMarket/docs/security/Security_Architecture.md)
 - **Implementation:**
   - [AI Development Context](file:///d:/GameMarket/docs/implementation/AI_Development_Context.md)
+- **Standards:**
+  - [Engineering Standards](file:///d:/GameMarket/docs/standards/Engineering_Standards.md)
+  - [API Standards](file:///d:/GameMarket/docs/standards/API_Standards.md)
+  - [Architecture Standards](file:///d:/GameMarket/docs/standards/Architecture_Standards.md)
+  - [Coding Standards](file:///d:/GameMarket/docs/standards/Coding_Standards.md)
+  - [Git Standards](file:///d:/GameMarket/docs/standards/Git_Standards.md)
+  - [Performance Standards](file:///d:/GameMarket/docs/standards/Performance_Standards.md)
+  - [Security Standards](file:///d:/GameMarket/docs/standards/Security_Standards.md)
+  - [Testing Standards](file:///d:/GameMarket/docs/standards/Testing_Standards.md)
+  - [UI Standards](file:///d:/GameMarket/docs/standards/UI_Standards.md)
 
 ---
 
@@ -122,3 +124,39 @@ To ensure code quality and system architecture integrity, all features must foll
 2. **Security Verification:** Input must be validated via Zod schemas and sanitization middleware at the API boundary before hitting any controller logic.
 3. **TypeScript:** Strict mode is enforced globally. No `any` types or disabled lint rules are allowed.
 4. **Testing Compliance:** Feature branches require corresponding unit, integration, and validation tests before they can be merged.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js**: `v20.0.0` (managed via [nvm](file:///d:/GameMarket/.nvmrc))
+- **pnpm**: `v8.12.1`
+
+### Local Development Setup
+
+1. Copy env configuration file:
+   ```bash
+   cp .env.example .env
+   ```
+2. Install workspace dependencies:
+   ```bash
+   npx pnpm install
+   ```
+3. Start the developer infrastructure stack (MongoDB and Redis):
+   ```bash
+   docker compose -f infra/docker/docker-compose.dev.yml up -d
+   ```
+4. Start workspace build pipelines in development watch mode:
+   ```bash
+   npx pnpm run dev
+   ```
+
+### Validation Verification
+
+Run workspace-wide tasks using Turborepo:
+
+- **Build**: `npx pnpm run build`
+- **Lint**: `npx pnpm run lint`
+- **Format**: `npx pnpm run format`

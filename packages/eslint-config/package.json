@@ -1,0 +1,9 @@
+{
+  "name": "@topnotch/eslint-config",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": true,
+  "devDependencies": {
+    "eslint": "^8.56.0"
+  }
+}

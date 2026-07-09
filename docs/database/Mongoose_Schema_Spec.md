@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # Mongoose Schema Specification
 
 > Version: 1.0
@@ -28,17 +29,18 @@
 Every business schema should include:
 
 ```ts
-createdAt
-updatedAt
-createdBy:ObjectId
-updatedBy:ObjectId
+createdAt;
+updatedAt;
+createdBy: ObjectId;
+updatedBy: ObjectId;
 
-isDeleted:Boolean=false
-deletedAt:Date|null
-deletedBy:ObjectId|null
+isDeleted: Boolean = false;
+deletedAt: Date | null;
+deletedBy: ObjectId | null;
 ```
 
 Shared plugins:
+
 - timestamps
 - soft delete
 - pagination
@@ -52,28 +54,31 @@ Collection: users
 
 ## Fields
 
-| Field | Type | Required | Notes |
-|--------|------|----------|------|
-| name | String | Yes | 2-100 chars |
-| email | String | Yes | Unique, lowercase |
-| phone | String | No | E.164 format |
-| passwordHash | String | Yes | select:false |
-| role | Enum | Yes | CUSTOMER, MODERATOR, ADMIN |
-| status | Enum | Yes | ACTIVE, BLOCKED |
-| avatar | String | No | URL |
-| fcmTokens | String[] | No | Device tokens |
-| lastLogin | Date | No | Audit |
+| Field        | Type     | Required | Notes                      |
+| ------------ | -------- | -------- | -------------------------- |
+| name         | String   | Yes      | 2-100 chars                |
+| email        | String   | Yes      | Unique, lowercase          |
+| phone        | String   | No       | E.164 format               |
+| passwordHash | String   | Yes      | select:false               |
+| role         | Enum     | Yes      | CUSTOMER, MODERATOR, ADMIN |
+| status       | Enum     | Yes      | ACTIVE, BLOCKED            |
+| avatar       | String   | No       | URL                        |
+| fcmTokens    | String[] | No       | Device tokens              |
+| lastLogin    | Date     | No       | Audit                      |
 
 Indexes:
+
 - unique(email)
 - role
 - status
 
 Hooks:
+
 - normalize email
 - never hash inside updateOne()
 
 Serialization:
+
 - remove passwordHash
 - remove internal fields
 
@@ -84,24 +89,28 @@ Serialization:
 Collection: products
 
 Validation:
+
 - title: 5-150 chars
 - price > 0
 - slug unique
 - at least one image
 
 Arrays:
+
 - heroNames
 - skinNames
 - tags
 - searchKeywords
 
 Computed counters:
+
 - viewCount
 - wishlistCount
 - purchaseCount
 - averageRating
 
 Indexes:
+
 - text(title,heroNames,skinNames,tags,searchKeywords)
 - gameId
 - categoryId
@@ -110,11 +119,13 @@ Indexes:
 - slug(unique)
 
 Hooks:
+
 - generate slug
 - normalize tags
 - update search keywords
 
 Virtuals:
+
 - discountAmount
 - finalPrice
 
@@ -146,11 +157,13 @@ Unique compound index:
 # Review Schema
 
 Rules:
+
 - rating 1-5
 - optional images
 - verifiedPurchase boolean
 
 Indexes:
+
 - productId
 - customerId
 
@@ -159,6 +172,7 @@ Indexes:
 # Banner Schema
 
 Validate:
+
 - startDate <= endDate
 
 ---
@@ -166,6 +180,7 @@ Validate:
 # Notification Schema
 
 Enums:
+
 - DRAFT
 - SCHEDULED
 - SENT
@@ -178,6 +193,7 @@ Enums:
 Immutable.
 
 Fields:
+
 - actor
 - action
 - entity
@@ -217,11 +233,12 @@ Every protected model should support:
 # Mongoose Configuration
 
 ```ts
-mongoose.set("strictQuery", true)
-mongoose.set("sanitizeFilter", true)
+mongoose.set('strictQuery', true);
+mongoose.set('sanitizeFilter', true);
 ```
 
 Enable:
+
 - strict mode
 - optimistic concurrency
 
@@ -230,6 +247,7 @@ Enable:
 # Serialization Rules
 
 Every API response:
+
 - hide internal Mongo fields when unnecessary
 - never expose passwordHash
 - never expose refresh tokens

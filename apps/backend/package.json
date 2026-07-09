@@ -1,0 +1,17 @@
+{
+  "name": "@topnotch/backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "dev": "node dist/src/main.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@topnotch/shared-types": "workspace:*",
+    "@topnotch/shared-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

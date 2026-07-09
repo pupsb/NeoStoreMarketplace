@@ -1,4 +1,5 @@
 # TopNotch Marketplace
+
 # Security Architecture
 
 > Version: 1.0
@@ -29,9 +30,11 @@
 ## JWT
 
 Access Token
+
 - Lifetime: 15 minutes
 
 Refresh Token
+
 - Lifetime: 30 days
 - HttpOnly cookie for web
 - Secure storage for mobile
@@ -43,11 +46,13 @@ Refresh Token
 # Authorization
 
 Roles:
+
 - CUSTOMER
 - MODERATOR
 - ADMIN
 
 Every protected endpoint requires:
+
 1. Authentication
 2. RBAC permission check
 3. Ownership validation (where applicable)
@@ -66,6 +71,7 @@ Never trust client-supplied roles.
 - Request ID on every request
 
 Suggested limits:
+
 - Login: 5/min/IP
 - Register: 5/hour/IP
 - Search: 120/min
@@ -78,6 +84,7 @@ Suggested limits:
 Validate using Zod before controllers.
 
 Reject:
+
 - Unknown fields
 - Invalid ObjectIds
 - Invalid URLs
@@ -85,6 +92,7 @@ Reject:
 - Invalid MIME types
 
 Sanitize:
+
 - Strings
 - HTML
 - Mongo operators
@@ -110,9 +118,11 @@ Sanitize:
 # CSRF
 
 Web:
+
 - CSRF tokens for cookie-authenticated endpoints
 
 Mobile:
+
 - Not required when using Authorization headers
 
 ---
@@ -120,6 +130,7 @@ Mobile:
 # File Upload Security
 
 Allowed:
+
 - jpg
 - jpeg
 - png
@@ -127,15 +138,18 @@ Allowed:
 - mp4
 
 Maximum sizes:
+
 - Images: 10 MB
 - Videos: 100 MB
 
 Verify:
+
 - MIME type
 - File signature
 - Virus scanning (future)
 
 Store:
+
 - Cloudinary only
 
 ---
@@ -143,11 +157,13 @@ Store:
 # Secrets
 
 Never commit:
+
 - API keys
 - JWT secrets
 - Database URIs
 
 Use:
+
 - Environment variables
 - Secret manager in production
 
@@ -158,6 +174,7 @@ Rotate secrets periodically.
 # Logging
 
 Log:
+
 - Login attempts
 - Admin actions
 - Permission failures
@@ -165,6 +182,7 @@ Log:
 - Security events
 
 Never log:
+
 - Passwords
 - Tokens
 - Payment data
@@ -174,6 +192,7 @@ Never log:
 # Audit Trail
 
 Record:
+
 - Actor
 - Action
 - Entity
@@ -201,6 +220,7 @@ Indexes reviewed periodically.
 # Monitoring
 
 Alert on:
+
 - Multiple failed logins
 - Excessive API requests
 - Privilege escalation
