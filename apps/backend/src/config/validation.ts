@@ -10,6 +10,11 @@ export const environmentSchema = z.object({
     .string()
     .transform((val) => val === 'true')
     .default('true'),
+  MONGODB_URI: z.string().default('mongodb://localhost:27017/topnotch'),
+  REDIS_HOST: z.string().default('localhost'),
+  REDIS_PORT: z.coerce.number().default(6379),
+  REDIS_PASSWORD: z.string().default(''),
+  QUEUE_PREFIX: z.string().default('gamemarket'),
 });
 
 export type Environment = z.infer<typeof environmentSchema>;

@@ -5,6 +5,7 @@ I have successfully bootstrapped the backend NestJS framework foundation with a 
 ## Changes Made
 
 ### 1. Backend Application Config & Dependencies
+
 - Modified [apps/backend/package.json](file:///d:/GameMarket/apps/backend/package.json) to install NestJS framework, Terminus, Pino, Helmet, class-validator, class-transformer, and Zod dependencies.
 - Added environment schema verification using Zod in [apps/backend/src/config/validation.ts](file:///d:/GameMarket/apps/backend/src/config/validation.ts).
 - Created configuration modules:
@@ -18,11 +19,13 @@ I have successfully bootstrapped the backend NestJS framework foundation with a 
   - [index.ts](file:///d:/GameMarket/apps/backend/src/config/index.ts) (combining configuration schemas)
 
 ### 2. Global Shared Infrastructure (`apps/backend/src/common/`)
+
 - Created [RequestIdMiddleware](file:///d:/GameMarket/apps/backend/src/common/middleware/request-id.middleware.ts) generating UUIDs (`x-request-id`) to trace requests.
 - Created [ResponseInterceptor](file:///d:/GameMarket/apps/backend/src/common/interceptors/response.interceptor.ts) formatting all successful JSON responses consistently.
 - Created [GlobalExceptionFilter](file:///d:/GameMarket/apps/backend/src/common/filters/exception.filter.ts) catch-all filter providing structured API error schemas.
 
 ### 3. Core Modules & Bootstrapping
+
 - Implemented the health check indicators inside `apps/backend/src/health/` utilizing NestJS Terminus.
 - Created [AppModule](file:///d:/GameMarket/apps/backend/src/app.module.ts) loading configurations, registering `nestjs-pino` transport, and injecting modules.
 - Created [main.ts](file:///d:/GameMarket/apps/backend/src/main.ts) setting up CORS, Helmet, global pipes, Swagger generation, and starting the HTTP server.

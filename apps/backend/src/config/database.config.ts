@@ -5,5 +5,5 @@ export interface DatabaseConfig {
 }
 
 export default registerAs('database', (): DatabaseConfig => ({
-  uri: process.env.MONGO_URI || '',
+  uri: process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/topnotch',
 }));

@@ -24,6 +24,20 @@ Never optimize for speed at the expense of architecture.
 
 # Source of Truth
 
+    # AI Execution Workflow
+
+Before implementing any task:
+
+1. Read Engineering Standards.
+2. Read Architecture documents.
+3. Read Security Architecture.
+4. Read Database Design.
+5. Read the current Sprint specification.
+6. Implement only the current sprint.
+7. Stop when the sprint is complete.
+8. Never implement future sprints.
+9. Report conflicts instead of guessing.
+
 Follow documents in this order:
 
 1. [Engineering_Standards.md](file:///d:/GameMarket/docs/standards/Engineering_Standards.md)

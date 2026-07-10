@@ -15,6 +15,11 @@ export class HealthController {
   @HealthCheck()
   @ApiOperation({ summary: 'Check API and system components health status' })
   check() {
-    return this.health.check([() => this.healthService.checkApp()]);
+    return this.health.check([
+      () => this.healthService.checkApp(),
+      () => this.healthService.checkMongo(),
+      () => this.healthService.checkRedis(),
+      () => this.healthService.checkQueues(),
+    ]);
   }
 }

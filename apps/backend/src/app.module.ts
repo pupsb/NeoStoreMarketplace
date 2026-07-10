@@ -2,6 +2,8 @@ import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { configurations, validateEnvironment } from './config';
+import { DatabaseModule } from './database/database.module';
+import { QueueModule } from './queue/queue.module';
 import { HealthModule } from './health/health.module';
 import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
 
@@ -22,6 +24,8 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
             : undefined,
       },
     }),
+    DatabaseModule,
+    QueueModule,
     HealthModule,
   ],
 })

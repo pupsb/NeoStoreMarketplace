@@ -29,11 +29,12 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       if (typeof res === 'object' && res !== null) {
         const responseBody = res as Record<string, unknown>;
         details = responseBody.message || responseBody.error || null;
-        message = typeof responseBody.message === 'string'
-          ? responseBody.message
-          : Array.isArray(responseBody.message)
-            ? responseBody.message.join(', ')
-            : exception.message;
+        message =
+          typeof responseBody.message === 'string'
+            ? responseBody.message
+            : Array.isArray(responseBody.message)
+              ? responseBody.message.join(', ')
+              : exception.message;
         code = typeof responseBody.error === 'string' ? responseBody.error : 'HTTP_EXCEPTION';
       } else {
         message = exception.message;

@@ -5,5 +5,5 @@ export interface QueueConfig {
 }
 
 export default registerAs('queue', (): QueueConfig => ({
-  prefix: 'gamemarket',
+  prefix: process.env.QUEUE_PREFIX || 'gamemarket',
 }));
