@@ -1,2 +1,1 @@
-// Stub for common pipes
-export {};
+export * from './zod-validation.pipe';

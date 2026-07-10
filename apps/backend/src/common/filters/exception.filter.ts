@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Response, Request } from 'express';
+import { AppException } from '../exceptions/app.exception';
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
@@ -21,14 +22,19 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'Internal server error';
     let code = 'INTERNAL_SERVER_ERROR';
-    let details: unknown = null;
+    let details: unknown = undefined;
 
-    if (exception instanceof HttpException) {
+    if (exception instanceof AppException) {
+      status = exception.getStatus();
+      code = exception.errorCode;
+      message = exception.message;
+      details = exception.details;
+    } else if (exception instanceof HttpException) {
       status = exception.getStatus();
       const res = exception.getResponse();
       if (typeof res === 'object' && res !== null) {
         const responseBody = res as Record<string, unknown>;
-        details = responseBody.message || responseBody.error || null;
+        details = responseBody.message || responseBody.error || undefined;
         message =
           typeof responseBody.message === 'string'
             ? responseBody.message
@@ -40,7 +46,8 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         message = exception.message;
       }
     } else if (exception instanceof Error) {
-      message = exception.message;
+      const isProduction = process.env.NODE_ENV === 'production';
+      message = isProduction ? 'Internal server error' : exception.message;
       code = exception.name || 'ERROR';
     }
 
@@ -55,8 +62,8 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       timestamp: new Date().toISOString(),
       error: {
         code,
-        message: Array.isArray(details) ? 'Validation failed' : message,
-        details: Array.isArray(details) ? details : undefined,
+        message,
+        details,
       },
     });
   }

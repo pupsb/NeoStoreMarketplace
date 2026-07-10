@@ -1,2 +1,2 @@
-// Stub for common guards
-export {};
+export * from './auth.guard';
+export * from './roles.guard';
