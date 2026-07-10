@@ -15,6 +15,7 @@
       "@queue/*": ["src/queue/*"],
       "@health": ["src/health/index.ts"],
       "@health/*": ["src/health/*"],
+      "@modules/*": ["src/modules/*"],
       "@shared/types": ["../../packages/shared-types/dist/index.d.ts"],
       "@shared/utils": ["../../packages/shared-utils/dist/index.d.ts"]
     }

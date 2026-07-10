@@ -67,7 +67,8 @@
       "^@queue/(.*)$": "<rootDir>/queue/$1",
       "^@queue$": "<rootDir>/queue/index",
       "^@health/(.*)$": "<rootDir>/health/$1",
-      "^@health$": "<rootDir>/health/index"
+      "^@health$": "<rootDir>/health/index",
+      "^@modules/(.*)$": "<rootDir>/modules/$1"
     }
   }
 }

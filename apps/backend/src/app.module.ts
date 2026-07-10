@@ -8,6 +8,8 @@ import { HealthModule } from '@health/health.module';
 import { LoggerModule } from '@common/logger';
 import { AuditModule } from '@common/audit';
 import { RequestIdMiddleware } from '@common/middleware/request-id.middleware';
+import { GamesModule } from '@modules/games/games.module';
+import { CategoriesModule } from '@modules/categories/categories.module';
 
 @Module({
   imports: [
@@ -31,6 +33,8 @@ import { RequestIdMiddleware } from '@common/middleware/request-id.middleware';
     HealthModule,
     LoggerModule,
     AuditModule,
+    GamesModule,
+    CategoriesModule,
   ],
 })
 export class AppModule implements NestModule {

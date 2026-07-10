@@ -1,2 +1,1 @@
-// Stub for common enums
-export {};
+export * from './user-role.enum';
