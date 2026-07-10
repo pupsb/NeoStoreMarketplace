@@ -1,7 +1,7 @@
 import { Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import mongoose from 'mongoose';
-import { MONGO_CONNECTION } from './database.constants';
+import { MONGO_CONNECTION } from '@common/constants';
 import { getMongooseConfig } from './mongoose.config';
 
 export const databaseProviders: Provider[] = [

@@ -1,11 +1,13 @@
 import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { LoggerModule } from 'nestjs-pino';
-import { configurations, validateEnvironment } from './config';
-import { DatabaseModule } from './database/database.module';
-import { QueueModule } from './queue/queue.module';
-import { HealthModule } from './health/health.module';
-import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
+import { LoggerModule as PinoLoggerModule } from 'nestjs-pino';
+import { configurations, validateEnvironment } from '@config';
+import { DatabaseModule } from '@database/database.module';
+import { QueueModule } from '@queue/queue.module';
+import { HealthModule } from '@health/health.module';
+import { LoggerModule } from '@common/logger';
+import { AuditModule } from '@common/audit';
+import { RequestIdMiddleware } from '@common/middleware/request-id.middleware';
 
 @Module({
   imports: [
@@ -15,7 +17,7 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
       validate: validateEnvironment,
       envFilePath: ['.env.local', '.env'],
     }),
-    LoggerModule.forRoot({
+    PinoLoggerModule.forRoot({
       pinoHttp: {
         level: process.env.LOG_LEVEL || 'info',
         transport:
@@ -27,6 +29,8 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
     DatabaseModule,
     QueueModule,
     HealthModule,
+    LoggerModule,
+    AuditModule,
   ],
 })
 export class AppModule implements NestModule {

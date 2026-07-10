@@ -5,6 +5,16 @@
     "rootDir": "./",
     "baseUrl": ".",
     "paths": {
+      "@common": ["src/common/index.ts"],
+      "@common/*": ["src/common/*"],
+      "@config": ["src/config/index.ts"],
+      "@config/*": ["src/config/*"],
+      "@database": ["src/database/index.ts"],
+      "@database/*": ["src/database/*"],
+      "@queue": ["src/queue/index.ts"],
+      "@queue/*": ["src/queue/*"],
+      "@health": ["src/health/index.ts"],
+      "@health/*": ["src/health/*"],
       "@shared/types": ["../../packages/shared-types/dist/index.d.ts"],
       "@shared/utils": ["../../packages/shared-utils/dist/index.d.ts"]
     }

@@ -1,6 +1,6 @@
 import { Injectable, OnApplicationShutdown, Logger, Inject } from '@nestjs/common';
 import Redis from 'ioredis';
-import { REDIS_CLIENT } from './redis.constants';
+import { REDIS_CLIENT } from '@common/constants';
 
 @Injectable()
 export class RedisService implements OnApplicationShutdown {

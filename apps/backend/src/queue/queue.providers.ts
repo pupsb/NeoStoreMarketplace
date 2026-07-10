@@ -2,8 +2,7 @@ import { Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Queue } from 'bullmq';
 import Redis from 'ioredis';
-import { REDIS_CLIENT } from './redis.constants';
-import { QUEUES_LIST } from './queue.constants';
+import { REDIS_CLIENT, QUEUES_LIST } from '@common/constants';
 
 export const queueProviders: Provider[] = QUEUES_LIST.map((queueName) => ({
   provide: `QUEUE_${queueName.toUpperCase().replace('.', '_')}`,

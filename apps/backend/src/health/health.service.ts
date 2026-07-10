@@ -1,9 +1,9 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { HealthIndicator, HealthIndicatorResult } from '@nestjs/terminus';
 import { Connection } from 'mongoose';
-import { MONGO_CONNECTION } from '../database/database.constants';
-import { RedisService } from '../queue/redis.service';
-import { QueueService } from '../queue/queue.service';
+import { MONGO_CONNECTION } from '@common/constants';
+import { RedisService } from '@queue/redis.service';
+import { QueueService } from '@queue/queue.service';
 
 @Injectable()
 export class HealthService extends HealthIndicator {

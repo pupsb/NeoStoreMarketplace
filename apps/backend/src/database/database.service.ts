@@ -1,6 +1,6 @@
 import { Injectable, OnApplicationShutdown, Logger, Inject } from '@nestjs/common';
 import { Connection } from 'mongoose';
-import { MONGO_CONNECTION } from './database.constants';
+import { MONGO_CONNECTION } from '@common/constants';
 
 @Injectable()
 export class DatabaseService implements OnApplicationShutdown {
